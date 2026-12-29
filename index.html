@@ -442,8 +442,10 @@ footer ul a:hover{color:var(--accent);padding-left:5px}
    <p>A counter computer or tablet, a receipt printer, a cash drawer and a UPS. A kitchen tablet is recommended; riders just use their own phones. I will give you the exact list before we start — no surprises.</p></details>
   <details class="reveal"><summary>Can my staff actually learn this?<span class="plus">+</span></summary>
    <p>Yes. Counter, kitchen and rider each get one simple screen with only their job on it, in English with an Urdu option. Most teams are comfortable within a day, and I train them myself.</p></details>
+  <details class="reveal"><summary>Are food and deal photos included?<span class="plus">+</span></summary>
+   <p>Loading your existing food and deal photos into the menu is included in setup. If you want new food or deal photography, or professional editing of your photos, that is a separate service with its own charges — you will get a clear quote first, and nothing starts without your approval.</p></details>
   <details class="reveal"><summary>What is not included in the price?<span class="plus">+</span></summary>
-   <p>Third-party tools — WhatsApp, SMS/OTP, maps and server/database — are in your name and paid by you directly, roughly Rs 10,000–20,000 per month depending on order volume (an estimate, not a guarantee). Store fees are extra: Google Play $25 one-time and Apple $99/year. The payment gateway takes its fee from each online order, and hardware is yours too. Everything is listed clearly before we start.</p></details>
+   <p>Third-party tools — WhatsApp, SMS/OTP, maps and server/database — are in your name and paid by you directly, roughly Rs 10,000–20,000 per month depending on order volume (an estimate, not a guarantee). Store fees are extra: Google Play $25 one-time and Apple $99/year. The payment gateway takes its fee from each online order, and hardware is yours too. New food/deal photography or professional photo editing is also separate, quoted clearly first. Everything is listed clearly before we start.</p></details>
  </div>
 </div></section>
 
@@ -579,7 +581,7 @@ const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 const PLANS=[
    {n:'Basic',f:'For a single small outlet',p:'8,000',s:'Rs 25,000 one-time setup',
     li:['<b>Customer ordering app</b> with your name, logo & colours','<b>Owner / admin control</b> — menu, deals, prices & sold-out in about 60 seconds','<b>Counter POS</b> with offline billing & receipts','<b>Kitchen screen (KDS)</b> — orders go straight to the kitchen','Order alerts & basic daily sales reports','Zero commission — every rupee stays yours'],
-    setup:['Your branding set up on the app & receipts','Full menu, photos, prices & deals loaded for you','Delivery areas, charges & timings configured','Staff accounts created & team trained'],
+    setup:['Your branding set up on the app & receipts','Full menu, prices & deals loaded for you — your existing food & deal photos included','Delivery areas, charges & timings configured','Staff accounts created & team trained'],
     monthly:['Full system use, every month','Updates, fixes & new features included','Backups & security monitoring','Email support']},
    {n:'Standard',f:'For a busy restaurant',p:'15,000',s:'Rs 40,000 one-time setup',pop:'Most popular',
     founding:'Founding offer: Rs 10,000/month for the first 3 months',
@@ -603,7 +605,7 @@ $('#plans').innerHTML=PLANS.map(pl=>`
    <ul>${pl.setup.map(x=>`<li>${check}<span>${x}</span></li>`).join('')}</ul>
    <h4 class="plan-h">Every month you get</h4>
    <ul>${pl.monthly.map(x=>`<li>${check}<span>${x}</span></li>`).join('')}</ul>
-   <p class="plan-tools">Store fees, gateway charges, WhatsApp/SMS, maps, server & hardware are paid by you directly — separate from this plan.</p>
+   <p class="plan-tools">Store fees, gateway charges, WhatsApp/SMS, maps, server & hardware are paid by you directly — separate from this plan. Loading your existing food & deal photos is included in setup; new food/deal photography or professional photo editing is a separate service, quoted clearly before we start.</p>
    <a class="btn ${pl.pop?'':'ghost'}" href="#contact" data-plan="${pl.n} plan — monthly">Start with ${pl.n}</a>
   </article>`).join('');
 $$('#plans [data-plan]').forEach(a=>a.onclick=()=>{
