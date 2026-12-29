@@ -363,9 +363,13 @@ footer ul a:hover{color:var(--accent);padding-left:5px}
 .modal-close{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);color:var(--ink);
  font-size:19px;cursor:pointer;transition:transform .3s,background .3s}
 .modal-close:hover{transform:rotate(90deg);background:var(--accent);color:#fff}
-.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,90px);z-index:95;background:var(--ink);color:var(--bg);
- font-weight:800;padding:15px 26px;border-radius:999px;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.2,1.2,.3,1);max-width:92vw;text-align:center}
-.toast.show{transform:translate(-50%,0)}
+.toast{position:fixed;left:50%;bottom:30px;transform:translate(-50%,180px);opacity:0;visibility:hidden;pointer-events:none;z-index:95;background:var(--ink);color:var(--bg);
+ font-weight:800;padding:15px 26px;border-radius:999px;box-shadow:var(--shadow);transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s,visibility 0s .5s;max-width:92vw;text-align:center;cursor:pointer}
+.toast.show{transform:translate(-50%,0);opacity:1;visibility:visible;pointer-events:auto;transition:transform .5s cubic-bezier(.2,1.2,.3,1),opacity .35s}
+.form-status{position:relative;padding-right:48px!important}
+.form-status-close{position:absolute;top:50%;right:8px;transform:translateY(-50%);width:32px;height:32px;border:none;border-radius:50%;
+ background:transparent;color:inherit;font-size:20px;line-height:1;cursor:pointer;display:grid;place-items:center}
+.form-status-close:hover{background:rgba(127,127,127,.18)}
 .to-top{position:fixed;right:24px;bottom:24px;z-index:60;width:52px;height:52px;border-radius:50%;border:none;cursor:pointer;
  background:var(--accent);color:#fff;display:grid;place-items:center;box-shadow:0 14px 32px rgba(255,90,46,.45);
  opacity:0;pointer-events:none;transform:translateY(18px);transition:.4s}
@@ -486,7 +490,7 @@ footer ul a:hover{color:var(--accent);padding-left:5px}
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="m3 11 18-8-8 18-2.5-7.5L3 11z"/></svg></button>
    <button class="btn wa-btn" type="button" id="waSend">Send on WhatsApp</button>
   </div>
-  <p id="formStatus" role="status" aria-live="polite" style="display:none;font-size:14.5px;font-weight:700;margin-top:16px;padding:13px 16px;border-radius:14px"></p>
+  <p id="formStatus" class="form-status" role="status" aria-live="polite" style="display:none;font-size:14.5px;font-weight:700;margin-top:16px;padding:13px 16px;border-radius:14px"></p>
   <p style="color:var(--muted);font-size:13.5px;font-weight:600;margin-top:16px">Send by email sends your message straight from here — no email app opens. WhatsApp opens WhatsApp with your message ready to send.</p>
  </form>
 </div></section>
@@ -624,19 +628,34 @@ $('#modalClose').onclick=closeModal;$('#modalBackdrop').onclick=closeModal;
 addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 /* toast */
 let toastTimer;
+function hideToast(){const t=$('#toast');t.classList.remove('show');clearTimeout(toastTimer)}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');
- clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3200)}
+ clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,3200)}
+$('#toast').addEventListener('click',hideToast);
 /* contact form: email sends directly from the page */
 function formData(){
  const n=$('#fName').value.trim(),e=$('#fEmail').value.trim(),r=$('#fRest').value.trim(),
        p=$('#fPlan').value,m=$('#fMsg').value.trim();
  return {n,e,r,p,m,subject:`Restaurant system enquiry — ${r||n}`,
   body:`Assalam-o-Alaikum Yahya,\n\nName: ${n}\nEmail: ${e}\nRestaurant: ${r}\nInterested in: ${p}\n\n${m||'Please share the next steps.'}`}}
+let formStatusTimer;
+function hideFormStatus(){const el=$('#formStatus');el.style.display='none';el.dataset.state='';clearTimeout(formStatusTimer)}
 function formStatus(msg,ok){
- const el=$('#formStatus');el.textContent=msg;el.style.display='block';
- el.style.background=ok?'rgba(62,207,122,.14)':'rgba(255,90,46,.14)';
- el.style.color=ok?'var(--green)':'var(--accent)';
- el.style.border='1px solid '+(ok?'rgba(62,207,122,.5)':'rgba(255,90,46,.5)')}
+ const el=$('#formStatus');clearTimeout(formStatusTimer);
+ el.dataset.state=ok==='sending'?'sending':ok?'success':'error';
+ el.innerHTML='';
+ const span=document.createElement('span');span.textContent=msg;el.appendChild(span);
+ if(ok!=='sending'){
+  const close=document.createElement('button');close.type='button';close.className='form-status-close';
+  close.setAttribute('aria-label','Dismiss message');close.textContent='\u00d7';close.onclick=hideFormStatus;
+  el.appendChild(close)}
+ el.style.display='block';
+ el.style.background=ok==='sending'?'rgba(90,140,255,.13)':ok?'rgba(62,207,122,.14)':'rgba(255,90,46,.14)';
+ el.style.color=ok==='sending'?'var(--ink)':ok?'var(--green)':'var(--accent)';
+ el.style.border='1px solid '+(ok==='sending'?'rgba(90,140,255,.45)':ok?'rgba(62,207,122,.5)':'rgba(255,90,46,.5)');
+ if(ok===true)formStatusTimer=setTimeout(hideFormStatus,6000)}
+$('#contactForm').addEventListener('input',()=>{
+ const el=$('#formStatus');if(el.dataset.state&&el.dataset.state!=='sending')hideFormStatus()});
 $('#contactForm').onsubmit=async ev=>{
  ev.preventDefault();
  const form=ev.target;
@@ -644,12 +663,14 @@ $('#contactForm').onsubmit=async ev=>{
  if($('#fHoney').value)return;
  const f=formData(),btn=$('#emailSend'),label=$('#emailSendLabel');
  btn.disabled=true;btn.style.opacity='.65';label.textContent='Sending…';
- $('#formStatus').style.display='none';
+ formStatus('Sending your email — this can take a little while. Please keep this page open.','sending');
+ const controller=new AbortController();
+ const sendTimeout=setTimeout(()=>controller.abort(),120000);
  try{
   const res=await fetch('https://formsubmit.co/ajax/contact@yahyatalal.tech',{
-   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},
+   method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},signal:controller.signal,
    body:JSON.stringify({name:f.n,email:f.e,restaurant:f.r,plan:f.p,
-     message:f.m||'Please share the next steps.',_replyto:f.e,_subject:f.subject,_honey:''})});
+     message:f.m||'Please share the next steps.',_replyto:f.e,_subject:f.subject,_honey:'',_captcha:'false'})});
   const data=await res.json().catch(()=>({}));
   if(res.ok&&(data.success===true||data.success==='true')){
    formStatus('Message sent — I will reply within a day.',true);
@@ -658,7 +679,7 @@ $('#contactForm').onsubmit=async ev=>{
   }else{throw new Error(data.message||'send failed')}
  }catch(err){
   formStatus('Sorry, the email could not be sent from here. Please use WhatsApp below, or copy contact@yahyatalal.tech and email me directly.',false);
- }
+ }finally{clearTimeout(sendTimeout)}
  btn.disabled=false;btn.style.opacity='';label.textContent='Send by email'};
 $('#waSend').onclick=()=>{const f=formData();
  open(`https://wa.me/923334791037?text=${encodeURIComponent(f.body)}`,'_blank');
