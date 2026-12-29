@@ -491,7 +491,6 @@ footer ul a:hover{color:var(--accent);padding-left:5px}
    <button class="btn wa-btn" type="button" id="waSend">Send on WhatsApp</button>
   </div>
   <p id="formStatus" class="form-status" role="status" aria-live="polite" style="display:none;font-size:14.5px;font-weight:700;margin-top:16px;padding:13px 16px;border-radius:14px"></p>
-  <p style="color:var(--muted);font-size:13.5px;font-weight:600;margin-top:16px">Send by email sends your message straight from here — no email app opens. WhatsApp opens WhatsApp with your message ready to send.</p>
  </form>
 </div></section>
 
@@ -630,7 +629,7 @@ addEventListener('keydown',e=>{if(e.key==='Escape')closeModal()});
 let toastTimer;
 function hideToast(){const t=$('#toast');t.classList.remove('show');clearTimeout(toastTimer)}
 function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');
- clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,3200)}
+ clearTimeout(toastTimer);toastTimer=setTimeout(hideToast,5000)}
 $('#toast').addEventListener('click',hideToast);
 /* contact form: email sends directly from the page */
 function formData(){
@@ -653,7 +652,7 @@ function formStatus(msg,ok){
  el.style.background=ok==='sending'?'rgba(90,140,255,.13)':ok?'rgba(62,207,122,.14)':'rgba(255,90,46,.14)';
  el.style.color=ok==='sending'?'var(--ink)':ok?'var(--green)':'var(--accent)';
  el.style.border='1px solid '+(ok==='sending'?'rgba(90,140,255,.45)':ok?'rgba(62,207,122,.5)':'rgba(255,90,46,.5)');
- if(ok===true)formStatusTimer=setTimeout(hideFormStatus,6000)}
+ if(ok===true)formStatusTimer=setTimeout(hideFormStatus,5000)}
 $('#contactForm').addEventListener('input',()=>{
  const el=$('#formStatus');if(el.dataset.state&&el.dataset.state!=='sending')hideFormStatus()});
 $('#contactForm').onsubmit=async ev=>{
