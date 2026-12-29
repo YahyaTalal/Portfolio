@@ -12,14 +12,14 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <meta name="color-scheme" content="light dark"><meta name="theme-color" media="(prefers-color-scheme: light)" content="#faf5ec"><meta name="theme-color" media="(prefers-color-scheme: dark)" content="#14100d"><script>try{localStorage.removeItem('yt-theme')}catch(e){}document.documentElement.dataset.theme=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'</script>
 <style>
-:root{
+:root{color-scheme:dark;
  --bg:#14100d;--bg2:#1c1712;--card:#211a14;--card2:#28201a;--ink:#f6efe6;--muted:#b8a893;
  --line:rgba(246,239,230,.12);--accent:#ff5a2e;--accent2:#ffb03a;--green:#3ecf7a;
  --shadow:0 24px 60px rgba(0,0,0,.45);--radius:22px;
  --font:'Manrope',system-ui,-apple-system,'Segoe UI',sans-serif;
  --serif:'Fraunces',Georgia,'Times New Roman',serif;
 }
-[data-theme="light"]{
+[data-theme="light"]{color-scheme:light;
  --bg:#faf5ec;--bg2:#f3ead9;--card:#fffdf8;--card2:#f7efe0;--ink:#221a12;--muted:#6f6152;
  --line:rgba(34,26,18,.13);--shadow:0 24px 50px rgba(90,60,20,.16);
 }
@@ -285,13 +285,6 @@ h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,50px);line-height:1.12;fo
 <style>
 /* PRICING */
 .pricing{background:var(--bg2);border-block:1px solid var(--line)}
-.toggle-row{display:flex;justify-content:center;margin:44px 0 14px}
-.model-toggle{position:relative;display:flex;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px}
-.model-toggle button{position:relative;z-index:1;border:none;background:none;font-family:var(--font);font-weight:800;
- font-size:15.5px;color:var(--muted);padding:13px 28px;border-radius:999px;cursor:pointer;transition:color .3s}
-.model-toggle button.active{color:#fff}
-.toggle-thumb{position:absolute;top:6px;bottom:6px;border-radius:999px;background:var(--accent);
- box-shadow:0 8px 22px rgba(255,90,46,.4);transition:left .45s cubic-bezier(.6,0,.2,1.2),width .45s cubic-bezier(.6,0,.2,1.2)}
 .model-note{text-align:center;color:var(--muted);font-weight:600;max-width:640px;margin:0 auto}
 .plans{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px;align-items:stretch}
 .plan{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px 30px;display:flex;flex-direction:column;
@@ -309,7 +302,9 @@ h2{font-family:var(--serif);font-size:clamp(32px,4.4vw,50px);line-height:1.12;fo
 .setup-line{color:var(--muted);font-weight:700;font-size:14.5px;margin-top:7px}
 .founding{background:rgba(62,207,122,.13);border:1px solid rgba(62,207,122,.45);color:var(--green);
  font-weight:800;font-size:13.5px;border-radius:12px;padding:9px 13px;margin-top:14px}
-.plan ul{list-style:none;margin:24px 0 30px;display:grid;gap:11px;flex:1}
+.plan ul{list-style:none;margin:12px 0 20px;display:grid;gap:10px}
+.plan-h{font-size:12.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);margin-top:22px}
+.plan-tools{color:var(--muted);font-size:13px;font-weight:600;border-top:1px solid var(--line);padding-top:14px;margin:2px 0 22px;flex:1}
 .plan li{display:flex;gap:10px;font-size:15px;font-weight:600;color:var(--muted)}
 .plan li svg{width:19px;height:19px;color:var(--accent);flex:none;margin-top:2px}
 .plan li b{color:var(--ink)}
@@ -338,11 +333,13 @@ details p{color:var(--muted);padding:0 0 22px;font-size:15.5px}
  padding:15px 17px;font-family:var(--font);font-size:16px;color:var(--ink);transition:border-color .25s,box-shadow .25s;outline:none}
 .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--accent);box-shadow:0 0 0 4px rgba(255,90,46,.16)}
 .field textarea{min-height:118px;resize:vertical}
+.field input::placeholder,.field textarea::placeholder{color:var(--muted);opacity:.85}
+[data-theme="light"] .founding{color:#147a3d}
 .form-btns{display:flex;gap:13px;flex-wrap:wrap}
 .wa-btn{background:#22b45e;box-shadow:0 12px 30px rgba(34,180,94,.35)}
 .wa-btn:hover{box-shadow:0 18px 38px rgba(34,180,94,.45)}
 .contact-lines{display:grid;gap:12px;margin-top:26px}
-.contact-lines a,.contact-lines button{display:flex;width:100%;text-align:left;font-family:var(--font);cursor:pointer;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-weight:700;font-size:15.5px;transition:transform .3s,border-color .3s}
+.contact-lines a,.contact-lines button{display:flex;width:100%;text-align:left;font-family:var(--font);cursor:pointer;gap:14px;align-items:center;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;padding:14px 18px;font-weight:700;font-size:15.5px;transition:transform .3s,border-color .3s}
 .contact-lines a:hover,.contact-lines button:hover{transform:translateX(6px);border-color:rgba(255,90,46,.55)}
 .brand-badge{width:44px;height:44px;flex:none;border-radius:13px;display:grid;place-items:center;box-shadow:0 8px 18px rgba(0,0,0,.18)}.brand-badge svg{width:23px;height:23px;fill:#fff}.bb-wa{background:#25d366}.bb-fb{background:#1877f2}.bb-tt{background:#000;border:1px solid var(--line)}.bb-ig{background:linear-gradient(45deg,#feda75,#fa7e1e 30%,#d62976 55%,#962fbf 80%,#4f5bd5)}.bb-email{background:linear-gradient(135deg,var(--accent),var(--accent2))}.bb-email svg{fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .contact-lines small{display:block;color:var(--muted);font-weight:600;font-size:13px}
@@ -398,8 +395,7 @@ footer ul a:hover{color:var(--accent);padding-left:5px}
  .sys-grid,.steps,.care-grid{grid-template-columns:1fr}
  section{padding:68px 0}
  .hero-stats{gap:24px}
- .model-toggle button{padding:12px 16px;font-size:14px}
- .nav-cta{display:none}
+  .nav-cta{display:none}
  .foot-grid{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){
@@ -411,18 +407,12 @@ footer ul a:hover{color:var(--accent);padding-left:5px}
 <section class="pricing" id="pricing"><div class="wrap">
  <div class="reveal" style="text-align:center">
   <span class="kicker">Plans &amp; pricing</span>
-  <h2>Two ways to own your system.</h2>
-  <p class="sub" style="margin:0 auto">Delivery platforms in this market charge roughly Rs 37,000–49,000 every month per branch. Compare that with both options below — then pick the one that fits your restaurant.</p>
+  <h2>One system. One simple monthly plan.</h2>
+  <p class="sub" style="margin:0 auto">Delivery platforms in this market charge roughly Rs 37,000–49,000 every month per branch. My complete restaurant system costs a fraction of that — pick the monthly plan that fits your restaurant.</p>
  </div>
- <div class="toggle-row reveal">
-  <div class="model-toggle" id="modelToggle">
-   <div class="toggle-thumb" id="toggleThumb"></div>
-   <button class="active" data-model="monthly">My system, monthly</button>
-   <button data-model="own">Buy it outright</button>
-  </div>
- </div>
- <p class="model-note" id="modelNote"></p>
+ <p class="model-note" style="margin-top:34px">Your restaurant runs on the complete system every month — updates, support and new features included, and I keep improving it for you. Your name, logo, customers and money stay yours.</p>
  <div class="plans" id="plans"></div>
+ <p class="model-note" style="margin-top:30px;font-size:14.5px">Please note: third-party tools and accounts — Google Play &amp; Apple store fees, payment-gateway charges, WhatsApp/SMS message costs, maps, server and hardware — are paid by you directly to those providers, in your name. They are separate from the monthly plan above, and I will list every one before we start.</p>
 
  <div class="care reveal">
   <div>
@@ -481,10 +471,9 @@ footer ul a:hover{color:var(--accent);padding-left:5px}
   <div class="field"><label for="fRest">Restaurant name &amp; city</label><input id="fRest" required placeholder="e.g. Ahmed Pizza, Islamabad"></div>
   <div class="field"><label for="fPlan">I am interested in</label>
    <select id="fPlan">
-    <option>Standard plan — my system, monthly</option>
-    <option>Basic plan — my system, monthly</option>
-    <option>Premium plan — my system, monthly</option>
-    <option>Buying the system outright</option>
+    <option>Standard plan — monthly</option>
+    <option>Basic plan — monthly</option>
+    <option>Premium plan — monthly</option>
     <option>Website build / website care</option>
     <option>Not sure yet — guide me</option>
    </select></div>
@@ -587,47 +576,38 @@ $('#sysGrid').innerHTML=sys.map(([i,t,d],n)=>`
   <h3>${t}</h3><p>${d}</p></article>`).join('');
 /* pricing */
 const check='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="m4 12.5 5 5L20 6.5"/></svg>';
-const MODELS={
- monthly:{note:'The system stays mine, you use it every month — updates, support and new features included. Lowest start cost, and I keep improving it for you.',
-  plans:[
-   {n:'Basic',f:'For a single small outlet',p:'8,000',s:'Rs 25,000 setup / onboarding',
-    li:['<b>Customer ordering app</b> with your branding','Counter POS with offline billing','Kitchen screen (KDS)','Menu, deals & sold-out control','Email support']},
-   {n:'Standard',f:'For a busy restaurant',p:'15,000',s:'Rs 40,000 setup / onboarding',pop:'Most popular',
+const PLANS=[
+   {n:'Basic',f:'For a single small outlet',p:'8,000',s:'Rs 25,000 one-time setup',
+    li:['<b>Customer ordering app</b> with your name, logo & colours','<b>Owner / admin control</b> — menu, deals, prices & sold-out in about 60 seconds','<b>Counter POS</b> with offline billing & receipts','<b>Kitchen screen (KDS)</b> — orders go straight to the kitchen','Order alerts & basic daily sales reports','Zero commission — every rupee stays yours'],
+    setup:['Your branding set up on the app & receipts','Full menu, photos, prices & deals loaded for you','Delivery areas, charges & timings configured','Staff accounts created & team trained'],
+    monthly:['Full system use, every month','Updates, fixes & new features included','Backups & security monitoring','Email support']},
+   {n:'Standard',f:'For a busy restaurant',p:'15,000',s:'Rs 40,000 one-time setup',pop:'Most popular',
     founding:'Founding offer: Rs 10,000/month for the first 3 months',
-    li:['<b>Everything in Basic</b>','Rider app + live customer tracking','WhatsApp ordering bot','Loyalty points & promo codes','Owner reports on your phone','Priority support']},
-   {n:'Premium',f:'For chains & multi-branch',p:'25,000',s:'Rs 60,000 setup / onboarding',
-    li:['<b>Everything in Standard</b>','Multi-branch control & reports','Inventory, recipes & food costing','Staff attendance & roles','Customer segmentation & campaigns','Fastest support']}]},
- own:{note:'The system is built for you and belongs to you. Monthly covers support, updates and keeping everything running.',
-  plans:[
-   {n:'Basic',f:'For a single small outlet',p:'5,000',s:'Rs 80,000 one-time build',
-    li:['<b>Customer ordering app</b> with your branding','Counter POS with offline billing','Kitchen screen (KDS)','Menu, deals & sold-out control','Support & updates included monthly']},
-   {n:'Standard',f:'For a busy restaurant',p:'10,000',s:'Rs 150,000 one-time build',pop:'Most popular',
-    li:['<b>Everything in Basic</b>','Rider app + live customer tracking','WhatsApp ordering bot','Loyalty points & promo codes','Owner reports on your phone','Priority support']},
-   {n:'Premium',f:'For chains & multi-branch',p:'18,000',s:'Rs 250,000 one-time build',
-    li:['<b>Everything in Standard</b>','Multi-branch control & reports','Inventory, recipes & food costing','Staff attendance & roles','Customer segmentation & campaigns','Fastest support']}]}};
-function renderPlans(key){
- const m=MODELS[key];$('#modelNote').textContent=m.note;
- $('#plans').innerHTML=m.plans.map(pl=>`
+    li:['<b>Everything in Basic</b>','<b>Rider app</b> with live customer tracking','<b>WhatsApp ordering</b> — orders inside the same system','<b>Loyalty points</b>, promo codes & app-only deals','<b>Owner reports on your phone</b> — sales, best sellers, cash vs online','Accountant view — expenses, profit & daily closing'],
+    setup:['Everything in Basic setup','Riders added with their own accounts','WhatsApp ordering connected to your number','Points & first deals set up with you'],
+    monthly:['Full system use, every month','Updates, fixes & new features included','Backups & security monitoring','Priority support — faster replies']},
+   {n:'Premium',f:'For chains & multi-branch',p:'25,000',s:'Rs 60,000 one-time setup',
+    li:['<b>Everything in Standard</b>','<b>Multi-branch control</b> & combined reports','<b>Inventory, recipes & food costing</b> — know your real profit','Staff attendance, roles & permissions','Customer groups & targeted campaigns','House accounts (udhaar) with limits & records'],
+    setup:['Everything in Standard setup','Every branch set up with its own menu & staff','Inventory & recipe costing configured','Roles & permissions set per person'],
+    monthly:['Full system use, every month','Updates, fixes & new features first','Backups & security monitoring','Fastest support & monthly review call']}];
+$('#plans').innerHTML=PLANS.map(pl=>`
   <article class="plan ${pl.pop?'featured':''}">
    ${pl.pop?`<span class="pop">${pl.pop}</span>`:''}
    <h3>${pl.n}</h3><p class="for">${pl.f}</p>
    <div class="price-line"><b>Rs ${pl.p}</b><span>/ month</span></div>
    <p class="setup-line">${pl.s}</p>
    ${pl.founding?`<p class="founding">${pl.founding}</p>`:''}
+   <h4 class="plan-h">What is included</h4>
    <ul>${pl.li.map(x=>`<li>${check}<span>${x}</span></li>`).join('')}</ul>
-   <a class="btn ${pl.pop?'':'ghost'}" href="#contact" data-plan="${pl.n} plan — ${key==='monthly'?'my system, monthly':'buying the system outright'}">Start with ${pl.n}</a>
+   <h4 class="plan-h">Setup includes</h4>
+   <ul>${pl.setup.map(x=>`<li>${check}<span>${x}</span></li>`).join('')}</ul>
+   <h4 class="plan-h">Every month you get</h4>
+   <ul>${pl.monthly.map(x=>`<li>${check}<span>${x}</span></li>`).join('')}</ul>
+   <p class="plan-tools">Store fees, gateway charges, WhatsApp/SMS, maps, server & hardware are paid by you directly — separate from this plan.</p>
+   <a class="btn ${pl.pop?'':'ghost'}" href="#contact" data-plan="${pl.n} plan — monthly">Start with ${pl.n}</a>
   </article>`).join('');
- $$('#plans [data-plan]').forEach(a=>a.onclick=()=>{
-  const sel=$('#fPlan');[...sel.options].forEach(o=>{if(a.dataset.plan.startsWith(o.text.split(' —')[0]))sel.value=o.text})});
-}
-const toggle=$('#modelToggle'),thumb=$('#toggleThumb');
-function moveThumb(btn){thumb.style.left=btn.offsetLeft+'px';thumb.style.width=btn.offsetWidth+'px'}
-$$('#modelToggle button').forEach(btn=>btn.onclick=()=>{
- $$('#modelToggle button').forEach(b=>b.classList.remove('active'));btn.classList.add('active');
- moveThumb(btn);renderPlans(btn.dataset.model)});
-renderPlans('monthly');
-requestAnimationFrame(()=>moveThumb($('#modelToggle button.active')));
-addEventListener('resize',()=>moveThumb($('#modelToggle button.active')));
+$$('#plans [data-plan]').forEach(a=>a.onclick=()=>{
+  const sel=$('#fPlan');[...sel.options].forEach(o=>{if(o.text===a.dataset.plan)sel.value=o.text})});
 /* reveal on scroll */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 $$('.reveal').forEach(el=>io.observe(el));
